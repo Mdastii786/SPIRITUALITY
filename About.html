@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Learn about the Awliya of the World website, dedicated to the revered Sufi saints and the beauty of Islamic spiritual heritage." />
+  <meta property="og:title" content="About Awliya of the World" />
+  <meta property="og:description" content="Discover the purpose and inspiration behind this site honoring the Friends of Allah." />
+  <meta property="og:image" content="https://yourdomain.com/images/about-thumbnail.jpg" />
+  <meta property="og:url" content="https://yourdomain.com/about.html" />
+  <meta property="og:type" content="website" />
+  <title>About Awliya of the World</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lora:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Hamburger Menu -->
+  <button id="menuToggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="popupMenu">☰</button>
+
+  <nav id="popupMenu" class="popup-menu" aria-label="Main navigation" aria-hidden="true">
+    <button id="closeMenu" class="close-button" aria-label="Close menu">✕</button>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="hadith.html">Hadith</a></li>
+      <li><a href="quran.html">Quran</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="header" role="banner">
+    <h1 id="main-heading">About Awliya of the World</h1>
+    <p>Honoring the Eternal Light of Islamic Spirituality</p>
+  </header>
+
+  <main class="container" role="main">
+    <section class="welcome-section" aria-labelledby="about-heading">
+      <h2 id="about-heading">Our Mission and Inspiration</h2>
+      <p>
+        In the name of Allah, the Most Gracious, the Most Merciful... Peace and blessings be upon the Prophet Muhammad ﷺ, his noble family, his righteous companions, and all who follow his guidance until the Day of Judgment.
+      </p>
+
+      <p>
+        "Awliya of the World" is a humble tribute to the Friends of Allah—the Awliya, those pure souls who embody the essence of true submission, unwavering faith, and boundless love for the Divine.
+      </p>
+
+      <p>
+        Inspired by the Quranic verse: 
+        <blockquote class="decorative">
+          "Indeed, the friends of Allah will have no fear, nor will they grieve" (Surah Yunus, 10:62)
+        </blockquote>
+      </p>
+
+      <h3>Hadith on the Awliya</h3>
+      <blockquote class="decorative">
+        Allah Almighty said: “Whoever humiliates an ally (wali) of Mine, I have declared war upon him. My servant does not draw closer to Me with anything more beloved than what I have made obligatory upon him. He continues to draw closer to Me with voluntary deeds until I love him...” (Hadith Qudsi, Sahih al-Bukhari) 
+      </blockquote>
+      <p><em>Source: Daily Hadith Online – Hadith on Awliya</em> [2]</p>
+
+      <h3>Duas and Salawat of the Awliya</h3>
+      <p>
+        The Awliya were known for their constant remembrance of Allah and their supplications. Among the duas often recited:
+      </p>
+      <ul>
+        <li><strong>اللَّهُمَّ اجعلنا من أوليائك الصالحين</strong><br/>“O Allah, make us among Your righteous friends (Awliya).”</li>
+        <li><strong>اللَّهُمَّ ارزقنا حبك وحب من يحبك وحب عمل يقربنا إلى حبك</strong><br/>“O Allah, grant us Your love, the love of those who love You, and the love of deeds that bring us closer to Your love.”</li>
+        <li><strong>اللَّهُمَّ صل وسلم على سيدنا محمد وعلى آله وأوليائك الصالحين</strong><br/>“O Allah, send blessings and peace upon our master Muhammad, his family, and Your righteous friends.”</li>
+      </ul>
+      <p><em>Reference: Salawat of the Awliya – Aliya Publications [3]</em></p>
+
+      <h3>Further Reading</h3>
+      <div class="further-reading">
+        <div>
+          <a href="https://jamiat.org.za/asking-from-the-awliya-and-tawassul/" target="_blank">
+            Asking from the Awliya and Tawassul – Jamiatul Ulama KZN
+          </a> [1]
+        </div>
+        <div>
+          <a href="https://www.abuaminaelias.com/dailyhadithonline/2025/08/20/awliya-war-on-allah/" target="_blank">
+            Hadith on Awliya: Harming Allah’s friends is war against Him
+          </a> [2]
+        </div>
+        <div>
+          <a href="https://www.pleasureofallah.co.za/wp-content/uploads/2021/01/salawat-of-the-awliya-digital-ed.pdf" target="_blank">
+            Salawat of the Awliya (PDF)
+          </a> [3]
+        </div>
+      </div>
+
+      <p>All praise is due to Allah, Lord of the Worlds.</p>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <p>Created in honor of spiritual heritage by Muhammed Dastigeer Khan | © 2025</p>
+  </footer>
+
+  <script>
+    (function () {
+      const menuToggle = document.getElementById('menuToggle');
+      const popupMenu = document.getElementById('popupMenu');
+      const closeBtn = document.getElementById('closeMenu');
+
+      function openPopup() {
+        popupMenu.classList.add('open');
+        popupMenu.setAttribute('aria-hidden', 'false');
+        menuToggle.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closePopup() {
+        popupMenu.classList.remove('open');
+        popupMenu.setAttribute('aria-hidden', 'true');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      }
+
+      menuToggle.addEventListener('click', () => {
+        popupMenu.classList.contains('open') ? closePopup() : openPopup();
+      });
+
+      if (closeBtn) closeBtn.addEventListener('click', closePopup);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && popupMenu.classList.contains('open')) closePopup();
+      });
+
+      document.addEventListener('click', (e) => {
+        if (popupMenu.classList.contains('open') && !popupMenu.contains(e.target) && !menuToggle.contains(e.target)) {
+          closePopup();
+        }
+      });
+
+      popupMenu.addEventListener('transitionend', () => {
+        if (popupMenu.classList.contains('open')) {
+          const firstLink = popupMenu.querySelector('a');
+          if (firstLink) firstLink.focus();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

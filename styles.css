@@ -1,0 +1,521 @@
+/* ===== Global Reset & Base ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Lora', 'Segoe UI', 'Helvetica Neue', serif;
+  background: linear-gradient(to bottom, #0a1a3f, #1e3c6b);
+  color: #f5f5f5;
+  line-height: 1.7;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  padding: 2rem;
+}
+
+/* ===== Header Section ===== */
+header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  padding: 2rem 0;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+header h1 {
+  font-family: 'Cinzel', serif;
+  font-size: 3.5rem;
+  color: #ffd54f;
+  letter-spacing: 2px;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+header p {
+  font-size: 1.4rem;
+  font-weight: 300;
+  color: #e0e0e0;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== Welcome Section ===== */
+.welcome,
+.welcome-section {
+  max-width: 900px;
+  margin: 0 auto 3rem auto;
+  padding: 2.5rem;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.welcome-section:hover {
+  box-shadow: 0 8px 25px rgba(255, 213, 79, 0.2);
+}
+
+.welcome-section h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 2.5rem;
+  color: #ffd54f;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.welcome p,
+.welcome-section p {
+  font-size: 1.2rem;
+  color: #f0f0f0;
+  margin-bottom: 2rem;
+}
+
+.quran-quote,
+.welcome-section blockquote.decorative {
+  font-size: 1.4rem;
+  font-style: italic;
+  color: #ffe082;
+  margin: 0 auto 2rem;
+  padding: 1.5rem;
+  border-left: 5px solid #ffd54f;
+  background: rgba(255, 213, 79, 0.1);
+  border-radius: 8px;
+  display: inline-block;
+  text-align: left;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Highlight for important wording */
+.highlight {
+  background-color: rgba(255, 213, 79, 0.3); /* Soft yellow highlight */
+  color: #fff;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-weight: bold;
+  box-shadow: 0 1px 3px rgba(255, 213, 79, 0.4);
+}
+
+/* ===== Button Styles ===== */
+.button-group,
+nav[aria-label="Explore Sufi Saints"] {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.button-group a,
+.link-button {
+  background-color: #ffa726;
+  color: #0a1a3f;
+  text-decoration: none;
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  border: 2px solid #ffd54f;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), 0 0 8px rgba(255, 213, 79, 0.3);
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.button-group a:hover,
+.link-button:hover {
+  background-color: #fb8c00;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4), 0 0 12px rgba(255, 213, 79, 0.5);
+}
+
+/* ===== Hamburger Menu ===== */
+.menu-toggle {
+  position: fixed;
+  top: 1.5rem;
+  left: 1.5rem;
+  font-size: 2.2rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: #ffd54f;
+  cursor: pointer;
+  z-index: 1001;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.menu-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  transform: scale(1.1);
+  box-shadow: 0 0 10px rgba(255, 213, 79, 0.3);
+}
+
+.menu-toggle:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 213, 79, 0.5);
+}
+
+/* ===== Popup Menu ===== */
+.popup-menu {
+  position: fixed;
+  top: 0;
+  left: -350px;
+  width: 350px;
+  height: 100%;
+  background-color: rgba(10, 26, 63, 0.98);
+  box-shadow: 2px 0 30px rgba(0, 0, 0, 0.7);
+  transition: all 0.4s ease;
+  z-index: 999;
+  padding: 6rem 2rem 2rem;
+  backdrop-filter: blur(10px);
+}
+
+.popup-menu.open {
+  left: 0;
+}
+
+.popup-menu ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: all 0.4s ease 0.2s;
+}
+
+.popup-menu.open ul {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.popup-menu li {
+  margin: 1.8rem 0;
+  text-align: left;
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: all 0.3s ease;
+}
+
+.popup-menu.open li {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.popup-menu.open li:nth-child(1) { transition-delay: 0.1s; }
+.popup-menu.open li:nth-child(2) { transition-delay: 0.2s; }
+.popup-menu.open li:nth-child(3) { transition-delay: 0.3s; }
+.popup-menu.open li:nth-child(4) { transition-delay: 0.4s; }
+.popup-menu.open li:nth-child(5) { transition-delay: 0.5s; }
+
+.popup-menu a {
+  color: #ffd54f;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.4rem;
+  display: block;
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.popup-menu a:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: translateX(10px);
+  box-shadow: 0 2px 8px rgba(255, 213, 79, 0.2);
+}
+
+/* Close Button */
+.close-button {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: #ffd54f;
+  font-size: 2rem;
+  cursor: pointer;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.close-button:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: rotate(90deg);
+  box-shadow: 0 0 10px rgba(255, 213, 79, 0.3);
+}
+
+.close-button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 213, 79, 0.5);
+}
+
+/* ===== Image Styles ===== */
+.saint-image {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  object-fit: cover;
+  border-radius: 12px;
+  margin: 2rem auto;
+  display: block;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3), 0 0 15px rgba(255, 213, 79, 0.1);
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  animation: float 6s ease-in-out infinite;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.saint-image:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 213, 79, 0.3);
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+.saint-image-container {
+  width: 100%;
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.saint-image.loading {
+  filter: blur(10px);
+  background-color: rgba(255, 255, 255, 0.1);
+  transition: filter 0.3s ease;
+}
+
+/* ===== Saint Section Styles ===== */
+.saint {
+  margin-bottom: 3rem;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+.saint:hover {
+  box-shadow: 0 8px 25px rgba(255, 213, 79, 0.2);
+}
+
+.saint h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 2rem;
+  color: #ffd54f;
+  text-align: center;
+  margin-bottom: 1rem;
+  padding: 0.5rem 1rem;
+  background-color: rgba(255, 213, 79, 0.3);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(255, 213, 79, 0.2);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.saint p {
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.saint p strong {
+  color: #ffe082;
+  font-weight: bold;
+}
+
+/* ===== Footer ===== */
+footer {
+  text-align: center;
+  padding: 1.5rem 2rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #f0f0f0;
+  font-size: 0.95rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.2);
+  margin-top: auto;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 768px) {
+  body {
+    padding: 1rem;
+  }
+
+  header h1 {
+    font-size: 2.5rem;
+  }
+
+  .welcome-section {
+    padding: 1.5rem;
+  }
+
+  .popup-menu {
+    width: 80%;
+    left: -100%;
+  }
+
+  .saint-image {
+    max-width: 100%;
+  }
+
+  .saint h3 {
+    font-size: 1.8rem;
+  }
+}
+
+.further-reading {
+  margin: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px; /* spacing between items */
+}
+
+.further-reading div {
+  background: #f9f9f9;
+  border: 1px solid #ddd;
+  padding: 12px 16px;
+  border-radius: 6px;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.further-reading div:hover {
+  background-color: #eef6ff;
+  transform: translateY(-2px);
+}
+
+.further-reading a {
+  font-weight: bold;
+  color: #1a4d8f;
+  text-decoration: none;
+}
+
+.further-reading a:hover {
+  text-decoration: underline;
+}
+
+/* === Contact Page Styling === */
+header.header {
+  text-align: center;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #1a4d8f, #3a7bd5);
+  color: #fff;
+}
+
+header.header h1 {
+  font-family: 'Cinzel', serif;
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+}
+
+header.header p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.contact-card {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 30px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.contact-card h2 {
+  font-family: 'Cinzel', serif;
+  margin-bottom: 20px;
+  color: #1a4d8f;
+  text-align: center;
+}
+
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact-item {
+  background: #f9f9f9;
+  border: 1px solid #e6e6e6;
+  border-radius: 6px;
+  padding: 14px 18px;
+  font-size: 1rem;
+}
+
+.contact-item strong {
+  color: #1a4d8f;
+}
+
+.contact-item a {
+  color: #1a4d8f;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.contact-item a:hover {
+  text-decoration: underline;
+}
+
+/* === Donate Section === */
+.donate-section {
+  margin-top: 30px;
+  padding: 20px;
+  border: 1px solid #cce0ff;
+  border-radius: 8px;
+  background: #eef6ff;
+  text-align: center;
+}
+
+.donate-section h3 {
+  margin-bottom: 10px;
+  color: #1a4d8f;
+}
+
+.donate-section p {
+  margin-bottom: 15px;
+  font-size: 0.95rem;
+}
+
+.donate-link {
+  display: inline-block;
+  padding: 12px 20px;
+  background-color: #2196F3;
+  color: #fff;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: background-color 0.25s, transform 0.2s;
+}
+
+.donate-link:hover {
+  background-color: #1e88e5;
+  transform: translateY(-2px);
+}
